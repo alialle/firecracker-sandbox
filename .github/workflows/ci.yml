@@ -1,0 +1,28 @@
+name: CI
+
+# Note: GitHub-hosted runners don't expose /dev/kvm, so this only lints/type-checks —
+# it can't actually boot a microVM. Run integration tests on a self-hosted
+# KVM-capable runner if you want end-to-end coverage.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: |
+          pip install -r orchestrator/requirements.txt
+          pip install ruff
+      - name: Lint
+        run: ruff check orchestrator agent
+      - name: Syntax-check shell scripts
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+          shellcheck scripts/*.sh

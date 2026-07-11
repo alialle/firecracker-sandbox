@@ -1,0 +1,6 @@
+{
+  "python": { "extension": "py" },
+  "javascript": { "extension": "js" },
+  "node": { "extension": "js" },
+  "go": { "extension": "go" }
+}
